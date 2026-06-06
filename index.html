@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instant Quiz Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <main class="app-container">
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">⚡</div>
+                <h1>FlexiQuiz</h1>
+            </div>
+            <p class="subtitle">Create and take instant practice tests. Zero data tracking, purely temporary in-memory sessions.</p>
+        </header>
+
+        <section id="creator-section" class="card">
+            <div class="card-header">
+                <h2>1. Setup Your Questions</h2>
+                <span class="badge">In-Memory Only</span>
+            </div>
+            
+            <div class="input-instruction">
+                <p>Format each question exactly as shown below. Separate with empty lines.</p>
+                <pre>Q1. What is the capital of France?
+(A) London
+(B) Berlin
+(C) Paris
+(D) Madrid
+Answer: C</pre>
+            </div>
+
+            <div class="form-group">
+                <label for="raw-input">Paste Questions & Answers</label>
+                <textarea id="raw-input" placeholder="Q1. Your question here...&#10;(A) Option one&#10;(B) Option two&#10;(C) Option three&#10;(D) Option four&#10;Answer: C"></textarea>
+            </div>
+
+            <div class="action-bar">
+                <button id="generate-btn" class="btn btn-primary">
+                    <span>Generate Exam</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                </button>
+            </div>
+        </section>
+
+        <section id="exam-section" class="card hidden">
+            <div class="card-header">
+                <h2>2. Live Examination</h2>
+                <div id="quiz-progress" class="progress-text">0 / 0 Answered</div>
+            </div>
+
+            <div id="quiz-wrapper"></div>
+
+            <div class="action-bar">
+                <button id="reset-exam-btn" class="btn btn-secondary">Discard & Restart</button>
+                <button id="submit-btn" class="btn btn-success">
+                    <span>Submit Examination</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                </button>
+            </div>
+        </section>
+
+        <section id="results-section" class="card hidden">
+            <div class="card-header">
+                <h2>3. Performance Report</h2>
+            </div>
+
+            <div class="score-display-container">
+                <div class="score-radial">
+                    <span id="score-percentage">0%</span>
+                    <span id="score-fraction">0 / 0</span>
+                </div>
+                <div class="score-feedback">
+                    <h3 id="feedback-title">Exam Completed</h3>
+                    <p id="feedback-subtitle">Review your incorrect attempts below to improve your understanding.</p>
+                </div>
+            </div>
+
+            <div class="review-header">
+                <h3>Detailed Review</h3>
+                <span class="review-filter-tag">Showing Missteps Only</span>
+            </div>
+
+            <div id="review-wrapper"></div>
+
+            <div class="action-bar center-content">
+                <button id="new-quiz-btn" class="btn btn-primary">Create New Exam</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
